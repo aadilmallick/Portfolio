@@ -2,8 +2,18 @@
 @import "utilities";
 @import "mixins";
 
-h1 {
+.tools-title {
+  margin: 1.5rem auto 0;
+  padding: 0 1rem;
   text-align: center;
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  line-height: 1.2;
+  background: linear-gradient(to right, $primary-color, rgb(47, 199, 219));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#products .section-title {
   background: linear-gradient(to right, $primary-color, rgb(47, 199, 219));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -11,14 +21,17 @@ h1 {
 
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 450px));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 450px));
   gap: 2rem;
-  padding: 0.5rem;
-  width: clamp(300px, 100%, 1200px);
+  padding: 0.5rem 1rem;
+  width: 100%;
+  max-width: 1200px;
   margin: 2rem auto;
   justify-content: center;
+  box-sizing: border-box;
 
   article.tool {
+    min-width: 0;
     background-color: hsl(0, 0%, 98%);
     border: 2px solid hsl(0, 0%, 90%);
     border-radius: 0.5rem;
@@ -41,6 +54,7 @@ h1 {
 
     .links {
       display: flex;
+      flex-wrap: wrap;
       justify-content: start;
       padding: 0.5rem 0;
       gap: 1rem;
@@ -54,5 +68,10 @@ h1 {
         }
       }
     }
+  }
+
+  @media (max-width: 600px) {
+    gap: 1.25rem;
+    padding: 0.5rem 1rem 2rem;
   }
 }

@@ -51,6 +51,7 @@ img {
 
   .container {
     height: 70%;
+    padding-top: 5.5rem;
   }
 
   .logo {
@@ -66,8 +67,11 @@ img {
     justify-content: center;
     align-items: center;
     height: 100%;
+    padding: 0 0.5rem;
     h1 {
       font-size: 5rem;
+      line-height: 1.1;
+      overflow-wrap: break-word;
     }
   }
 }
@@ -132,6 +136,9 @@ img {
         transform: translateY(-5px);
         cursor: pointer;
       }
+    }
+    > .special-wide {
+      grid-column: span 2;
     }
   }
   i {
@@ -480,9 +487,10 @@ img {
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
     gap: 2rem;
     margin-top: 3rem;
+    padding: 3rem;
   }
 
   .project-card {
@@ -634,8 +642,10 @@ img {
 
   @media (max-width: 768px) {
     .projects-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 1.5rem;
+      padding: 0;
+      margin-top: 2rem;
     }
 
     .project-image {

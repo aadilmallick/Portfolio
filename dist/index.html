@@ -85,9 +85,6 @@
     <!-- CSS -->
     <link rel="stylesheet" href="css/main.css" />
 
-    <!-- LinkedIn Badge -->
-    <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
-
     <!-- js -->
     <script src="./js/components/navbar.js" type="module"></script>
     <script src="js/typewriter.js" defer></script>
@@ -95,33 +92,9 @@
     <script src="./js/tilt.js" type="module" defer></script>
   </head>
   <body>
+    <nav-bar variant="hero"></nav-bar>
     <header id="header-home">
       <div class="container">
-        <nav id="main-nav">
-          <img
-            src="images/logo-white.png"
-            alt="my portfolio"
-            class="logo"
-            width="125"
-            height="125"
-            fetchpriority="high"
-          />
-          <ul class="nav-links">
-            <li><a href="index.html" class="current">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="work.html">Work</a></li>
-            <li><a href="tools.html">Tools</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="products.html">Shop</a></li>
-            <li>
-              <a
-                href="https://aadilmallick.notion.site/Resume-Aadil-Mallick-d74ee18d708a4b0cb7c3a38bd11d2c62?pvs=4"
-                target="_blank"
-                >Resume</a
-              >
-            </li>
-          </ul>
-        </nav>
         <div class="header-content text-center">
           <h1>
             I am Aadil The
@@ -257,7 +230,7 @@
             </p>
           </div>
           <!-- Databases -->
-          <div style="grid-column: span 2">
+          <div class="special-wide">
             <i class="fas fa-database fa-2x"></i>
             <h3>Databases — SQL & MongoDB</h3>
             <p>
@@ -363,7 +336,7 @@
           Some of my recent projects showcasing full-stack development, browser
           extensions, and modern web technologies.
         </p>
-        <div class="projects-grid" style="padding: 3rem">
+        <div class="projects-grid">
           <!-- Key Stash Manager -->
           <div class="project-card">
             <div class="project-image">
