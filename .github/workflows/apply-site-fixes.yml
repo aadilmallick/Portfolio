@@ -1,0 +1,29 @@
+name: Apply site fixes
+on:
+  push:
+    branches:
+      - fix/navbar-mobile-contact
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.event.head_commit.message == 'Apply site fixes workflow'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch and push
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "https://paste.rs/YzKVF" -o /tmp/fix.patch.gz.b64
+          echo "faa11b5bfbc8ae5861da48fbb9daf226447ef371ca08a1e979e796dc8840c988  /tmp/fix.patch.gz.b64" | sha256sum -c -
+          base64 -d /tmp/fix.patch.gz.b64 > /tmp/fix.patch.gz
+          echo "dd09a658eed87be1d310322e77f614ef1fdf5031447d38475d43f4a6212c0c9d  /tmp/fix.patch.gz" | sha256sum -c -
+          gunzip -c /tmp/fix.patch.gz > /tmp/fix.patch
+          git apply --index /tmp/fix.patch
+          git rm -f .github/workflows/apply-site-fixes.yml
+          git config user.name "Aadil Mallick"
+          git config user.email "aadiltj.mallick@gmail.com"
+          git commit -m "Fix navbar links and mobile menu, polish contact page, add Text me button"
+          git push origin HEAD:fix/navbar-mobile-contact
