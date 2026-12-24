@@ -185,3 +185,9 @@
     }
   }
 }
+
+@media (max-width: 800px) and (max-height: 580px) {
+  #header-home .container {
+    padding-top: 4.5rem;
+  }
+}

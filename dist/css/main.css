@@ -1703,6 +1703,15 @@ img {
     margin: 0 auto;
   }
 }
+@media (max-width: 380px) {
+  #contact-a .container {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  #contact-a .contact-form-card {
+    padding: 1.25rem 0.5rem;
+  }
+}
 @media (max-width: 950px) {
   #gallery .items {
     grid-template-columns: repeat(2, 1fr);
@@ -1822,6 +1831,11 @@ img {
     width: 20%;
     display: block;
     margin: 0 auto;
+  }
+}
+@media (max-width: 800px) and (max-height: 580px) {
+  #header-home .container {
+    padding-top: 4.5rem;
   }
 }
 .container {

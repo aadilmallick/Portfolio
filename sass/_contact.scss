@@ -442,3 +442,16 @@
     }
   }
 }
+
+@media (max-width: 380px) {
+  #contact-a {
+    .container {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    .contact-form-card {
+      padding: 1.25rem 0.5rem;
+    }
+  }
+}

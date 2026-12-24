@@ -117,7 +117,9 @@ export default class Navbar extends WebComponent {
   }
 
   private handleKeydown = (event: KeyboardEvent) => {
-    if (event.key === "Escape") this.closeMenu();
+    if (event.key !== "Escape" || !this.header?.classList.contains("nav-open")) return;
+    this.closeMenu();
+    this.toggle?.focus();
   };
 
   private handleOutsideClick = (event: MouseEvent) => {
