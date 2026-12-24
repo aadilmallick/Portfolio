@@ -10,7 +10,7 @@
 
     <meta
       name="description"
-      content="Hi, I'm Aadil a fullstack web developer and AI/ML engineer. Email me for anything you need."
+      content="Hi, I'm Aadil a fullstack web developer and AI/ML engineer. Email or text me for anything you need."
     />
     <meta name="keywords" content="Aadil Mallick, Aadil, Web Developer" />
     <meta name="author" content="Aadil Mallick" />
@@ -47,15 +47,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Dosis:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Dosis:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <!-- CSS -->
     <link rel="stylesheet" href="css/main.css" />
-
-    <!-- LinkedIn Badge -->
-    <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
 
     <!-- js -->
     <script src="./js/components/PageLoader.js" type="module"></script>
@@ -66,62 +63,151 @@
 
     <nav-bar></nav-bar>
 
-    <section id="contact-a" class="text-center">
+    <section id="contact-a">
       <div class="container">
-        <h2 class="section-title">Contact Me</h2>
-        <div class="divider-sm"></div>
-        <p class="lead">Here is how you can reach me.</p>
-        <form method="POST" data-netlify="true" data-netlify-recaptcha="true">
-          <div class="text-fields">
-            <input
-              type="text"
-              class="text-input name-input"
-              placeholder="Name"
-              name="name"
-            />
-            <input
-              type="text"
-              class="text-input subject-input"
-              placeholder="Subject"
-              name="subject"
-            />
-            <input
-              type="email"
-              class="text-input email-input"
-              placeholder="Email"
-              name="email"
-              required
-            />
-            <textarea
-              class="text-input message-input"
-              placeholder="Send me a message..."
-              name="message"
-              required
-            ></textarea>
-            <div>
-              <div data-netlify-recaptcha="true"></div>
-            </div>
-          </div>
-          <button id="submit" type="submit" class="btn btn-dark">Submit</button>
-        </form>
-      </div>
-    </section>
+        <div class="contact-head text-center">
+          <h2 class="section-title">Contact Me</h2>
+          <div class="divider-sm"></div>
+          <p class="lead">
+            Have a project, a question, or an idea? Text me for the fastest
+            reply, or send a message below.
+          </p>
+        </div>
 
-    <section id="contact-b" class="text-center">
-      <div class="container">
-        <div class="contact-info">
-          <div>
-            <i class="fas fa-envelope fa-2x"></i>
-            <h3>email</h3>
-            <p>aadiltj.mallick@gmail.com</p>
+        <div class="contact-layout">
+          <aside class="contact-side">
+            <div class="contact-cta-card">
+              <span class="contact-cta-kicker">
+                <i class="fas fa-bolt" aria-hidden="true"></i>
+                Fastest way to reach me
+              </span>
+              <h3>Prefer to text?</h3>
+              <p>
+                Tap the button and your phone's messaging app opens, ready for
+                your message.
+              </p>
+              <a
+                class="btn-text-me"
+                href="sms:+17037129239"
+                data-phone="17037129239"
+                aria-label="Text me at 703-712-9239"
+              >
+                <i class="fas fa-comment-dots" aria-hidden="true"></i>
+                <span>Text me</span>
+              </a>
+              <p class="contact-cta-hint">
+                Opens your SMS app &middot; (703) 712-9239
+              </p>
+            </div>
+
+            <div class="contact-detail-list">
+              <a class="contact-detail-card" href="mailto:aadiltj.mallick@gmail.com">
+                <span class="detail-icon">
+                  <i class="fas fa-envelope" aria-hidden="true"></i>
+                </span>
+                <span class="detail-text">
+                  <span class="detail-label">Email</span>
+                  <span class="detail-value">aadiltj.mallick@gmail.com</span>
+                </span>
+              </a>
+              <a class="contact-detail-card" href="sms:+17037129239">
+                <span class="detail-icon">
+                  <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                </span>
+                <span class="detail-text">
+                  <span class="detail-label">Text</span>
+                  <span class="detail-value">(703) 712-9239</span>
+                </span>
+              </a>
+            </div>
+          </aside>
+
+          <div class="contact-form-card">
+            <h3 class="form-title">Send a message</h3>
+            <p class="form-subtitle">
+              Fill out the form and I will get back to you by email.
+            </p>
+            <form
+              id="contact-form"
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              data-netlify-recaptcha="true"
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <div class="text-fields">
+                <div class="field">
+                  <label for="contact-name">Name</label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    class="text-input name-input"
+                    placeholder="Your name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    class="text-input email-input"
+                    placeholder="you@example.com"
+                    name="email"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+                <div class="field field-full">
+                  <label for="contact-subject">Subject</label>
+                  <input
+                    id="contact-subject"
+                    type="text"
+                    class="text-input subject-input"
+                    placeholder="What is this about?"
+                    name="subject"
+                  />
+                </div>
+                <div class="field field-full">
+                  <label for="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    class="text-input message-input"
+                    placeholder="Tell me a little about your project or question..."
+                    name="message"
+                    required
+                  ></textarea>
+                </div>
+                <div class="field-full">
+                  <div data-netlify-recaptcha="true"></div>
+                </div>
+              </div>
+              <button id="submit" type="submit" class="btn btn-submit">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                Send message
+              </button>
+            </form>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact-c" class="text-center" t>
+    <section id="contact-c" class="text-center">
       <div class="container">
-        <h1>I'm ready to build</h1>
+        <h2>I'm ready to build</h2>
+        <p>Let's turn your idea into something real.</p>
+        <div class="contact-c-actions">
+          <a class="btn btn-dark" href="sms:+17037129239">
+            <i class="fas fa-comment-dots" aria-hidden="true"></i>
+            Text me
+          </a>
+          <a class="btn btn-light" href="mailto:aadiltj.mallick@gmail.com">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            Email me
+          </a>
+        </div>
       </div>
     </section>
 
@@ -161,22 +247,37 @@
       </div>
     </footer>
 
-    <script text="text/javascript" defer>
-      document.querySelector("form").addEventListener(
-        "submit",
-        function (e) {
-          e.preventDefault();
-          const linkElement = document.createElement("a");
-          linkElement.href = `mailto:aadiltj.mallick@gmail.com?subject=${e.target.subject.value}&body=${e.target.message.value}`;
-          linkElement.click();
-          setTimeout(() => {
-            document.querySelector("button[type='submit']").click();
-          }, 50);
-        },
-        {
-          once: true,
-        }
-      );
+    <script>
+      (function () {
+        const form = document.getElementById("contact-form");
+        if (!form) return;
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const data = new FormData(form);
+          const subject = encodeURIComponent(
+            data.get("subject") || "Hello from your portfolio"
+          );
+          const body = encodeURIComponent(
+            "Name: " +
+              (data.get("name") || "") +
+              "\nEmail: " +
+              (data.get("email") || "") +
+              "\n\n" +
+              (data.get("message") || "")
+          );
+          const link = document.createElement("a");
+          link.href =
+            "mailto:aadiltj.mallick@gmail.com?subject=" +
+            subject +
+            "&body=" +
+            body;
+          link.click();
+          // Also send the submission to Netlify Forms.
+          setTimeout(function () {
+            HTMLFormElement.prototype.submit.call(form);
+          }, 100);
+        });
+      })();
     </script>
   </body>
 </html>
