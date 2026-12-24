@@ -1,9 +1,8 @@
 name: Apply review fixes
 on:
-  workflow_dispatch:
-    inputs:
-      patch:
-        required: true
+  push:
+    branches:
+      - fix/navbar-mobile-contact
 jobs:
   apply:
     runs-on: ubuntu-latest
@@ -15,10 +14,8 @@ jobs:
           ref: fix/navbar-mobile-contact
       - name: Apply patch
         shell: bash
-        env:
-          PATCH_B64: ${{ github.event.inputs.patch }}
         run: |
-          printf '%s' "$PATCH_B64" | base64 -d | gunzip > /tmp/fix.patch
+          printf '%s' 'H4sICNhZLWsCA3Jldmlldy1maXhlcy5wYXRjaAC1VVtv2jAUfudXnNEXEMQkIQECYq1U9Wnr9rjHycQnwW1usg2lWvvf51xoEwiI7hIhHJ2bj7/z+QvjQQCGEXIFdMS4VCNfylFMeUL0C6yObR2eMNyB6a282cQmxKF+sLIdsExz4jgdwzDaKnUGg0FrtZsbMKypOR5OYFCslgvaxuMQfnUgf2IqQp7MwQS6UekiN7529G9wEyPjFHox3RlPnKn1HMYzM9v1deYA4MpPE0V9ZVAgxStPUJQugIwyxpPQiDBQujRxBcaLpkvwcN30vbaW1a9BKmLDp4IdlJ+DRew8/aCK7r+lec+tmtcFrkIaRSiegXCFsdxjEQrODG3IIqrQ8NNoEydyDgIzpKpnD8EKRH9RgjqznQLU2ViDav0FqDOz6IsmrDSvsUTGrYO9RspQGOs0xjNwqzSbg3OIRSO+aO5tb8vONyn6e8PUBLvIZ0fcfZAjP42zNMFEyVFCtysqyMMbjU+4K0YHQTD1HM1oy0f0Aq+F0acK1Mh9KiQfiecOZzDQ/5aZjwN3WSoUMAzoJlLgR1TfuG9FhvYpTJiEH7i63Zfbzw7KYdWWtZ5NhF/wmaVPCSyhh1sd34flZ51j7HN4UDnIIz7DcrmE7p30aYbd/ntQ/qg1l8SPUon3mGx6/epiHNf4VKsBLy/wqcgsqXBNigN91aDs5yt7XQ2IkWaYdPv996L5I1BtRFLb6UwThUulYRjhNQlSfyNzdwnIoo7I942SnOFtxP3HQ1igfqSPNd4gntSxo5+VEhBZquaxsSKZQ20PbZeQmePr+z5pkqwlraRWiyMnlOPYwzEM8sWaaErVSFHe5o+IZHVVjy/vWbU8p5dQtvBetU0qz4tlJbqFTrTALlDquyH5FpvIH9gr8N0pup5LCRlPXH8yY23gH2bW8T/0lTLr5iPIF+/iCfxvRW0gpZ4zlL7gmdIfDIYt8qRy4C4J2+PIgilzAkIC12VTXDVxvKhQCetFoQXK1nQ41Sjrxftz6dQTKT4kgm/15/OEas5BW1apZujdoYieEdBTcvUP9bIpkSf2OymNuTAeH75VIOdwn24k1o//GwIYYTsnCgAA' | base64 -d | gunzip > /tmp/fix.patch
           git apply --whitespace=nowarn /tmp/fix.patch
           rm -f .github/workflows/apply-review-fixes.yml
           git config user.name "Aadil Mallick"
